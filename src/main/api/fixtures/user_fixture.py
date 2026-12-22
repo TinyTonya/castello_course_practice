@@ -39,6 +39,14 @@ def user_account(api_manager, create_user_request):
     return account
 
 @pytest.fixture
+@allure.title("Создание счета для юзера с ролью для кредитов")
+def credit_role_user_account(api_manager, create_credit_user_request):
+    with allure.step("Создание счета"):
+        account = api_manager.user_steps.create_account(create_credit_user_request)
+    return account
+
+
+@pytest.fixture
 @allure.title("Пополнение счета")
 def deposit_account(api_manager, create_user_request):
     def _make(amount) -> DepositAccountRequest: #это замыкание. оно видит api_manager и create_user_request из внешней области
