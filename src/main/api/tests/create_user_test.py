@@ -13,8 +13,7 @@ from src.main.api.db.crud.user_crud import UserCrudDb
 class TestCreateUser:
     @allure.title("Создание нового юзера")
     def test_create_user_valid(self, api_manager: ApiManager, db_session:Session):
-        with allure.step("Генерация тестовых данных"):
-            create_user_request = RandomModelGenerator.generate(CreateUserRequest)
+        create_user_request = RandomModelGenerator.generate(CreateUserRequest)
 
         with allure.step("Действие: создание пользователя"):
             response = api_manager.admin_steps.create_user(create_user_request)
